@@ -452,8 +452,11 @@ const validateCanvasAndImages = (document, errors) => {
             ":scope > .bloom-rectangle",
         );
         // The data div keeps a custom cover's elements in a stored form, with inactive text boxes
-        // (tg-inactive) and cover fields, which Bloom turns back into page content.
-        const isStoredCoverElement = !!canvasElement.closest("#bloomDataDiv");
+        // (tg-inactive) and cover fields, which Bloom turns back into page content. Such an element
+        // still holds something; an empty one is broken there too.
+        const isStoredCoverElement =
+            !!canvasElement.closest("#bloomDataDiv") &&
+            directElementChildren(canvasElement).length > 0;
         if (
             directImageContainers.length === 0 &&
             !hasText &&
