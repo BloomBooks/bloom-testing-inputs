@@ -1,0 +1,155 @@
+ /* Below you find the settings of this custom Bloom design. This book only has custom designs for "Device 16x9 Landscape" and "Device 16x9 Portrait ebooks.   */
+ 
+ /* The statement below hides the credits row from the Front page. It allows for a bigger picture. Simply delete this line if you want the credits row back.   */
+ .creditsRow {display:none} 
+  
+ /* The below statement on max-width allows for a page without margins.    */
+ .Device16x9Landscape .marginBox img {
+  max-width: 177.777778mm;
+}
+/* The below statement controls the space between the image and the title on the frontcover. */
+.Device16x9Landscape.frontCover .bloom-imageContainer {
+  order: 1;
+  flex: 1 1 auto;
+  margin-top: 1px !important;
+  margin-bottom: 1px;
+}
+
+
+/* The below statements control the size and color of the marginbox. It holds the text and picture of that page. The top and left numbers determine the position of the margin box on the page.   */
+:not(.bloom-interactive-page).numberedPage.Device16x9Landscape .marginBox {
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 1.5mm;
+  height: 94mm;
+  width: 171.777778mm;
+  top: 1.5mm;
+  left:1.5mm !important;
+}
+
+/* The statements below enlarge the space between the image on the right and the text on the left */
+.position-right
+  > .split-pane-component-inner {
+  padding-left: 0.5mm;
+  
+ 
+}
+
+/* The 2 statements below curve the top left corner of the image. */
+
+
+:not(.bloom-interactive-page).Device16x9Landscape.numberedPage.side-left .marginBox img,
+:not(.bloom-interactive-page).Device16x9Landscape.numberedPage.side-left .marginBox .bloom-imageContainer {
+
+border-radius: 15px 0px 0px 15px;
+
+}
+
+
+:not(.bloom-interactive-page).Device16x9Landscape.numberedPage.side-right .marginBox img,
+:not(.bloom-interactive-page).Device16x9Landscape.numberedPage.side-right .marginBox .bloom-imageContainer {
+
+border-radius: 15px 0px 0px 15px;
+
+}
+
+
+/* The statement on background color, sets the background color of numbered pages to an almost black.  */
+:not(.bloom-interactive-page).numberedPage.Device16x9Landscape {
+ background-color: #2E2E2E;
+}
+  
+/* The following two statements control the position of the page number   */ 
+.Device16x9Landscape.numberedPage.side-left::after {
+  left: calc(100% / 2 -  87mm);
+}
+
+.Device16x9Landscape.numberedPage.side-right::after {
+  left: calc(100% / 2 -  168mm);
+}
+
+/* The section below controls the pagenumber and the white circle around it.  */ 
+.Device16x9Landscape.numberedPage::after {
+  bottom: 2mm !important;
+  font-size: 10pt;
+  z-index: 1000;
+  color: black;
+  display: inline-block;
+  border-radius: 50%;
+  background: #ffffff;
+  width: 33px;
+  line-height: 33px;
+  text-align: center !important;
+  margin: auto;
+}
+/* End of statements controlling layout of 'Device16x9Landscape'.
+
+/* Start of statements controlling layout of 'Device 16x9 Portrait'.
+/* The below statement on max-width allows for a page without margins.    */
+ .Device16x9Portrait .marginBox img {
+  max-width: 100mm;
+}
+
+/* The below statement controls the space between the image and the title on the frontcover. */
+.Device16x9Portrait.frontCover .bloom-imageContainer {
+  order: 1;
+  flex: 1 1 auto;
+  margin-top: 1px !important;
+  margin-bottom: 1px;
+}
+
+/* The below statements control the size and color of the marginbox. It holds the text and picture of that page. The top and left numbers determine the position of the margin box on the page.   */
+:not(.bloom-interactive-page).numberedPage.Device16x9Portrait .marginBox {
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 1.5mm;
+  height: 165.777778mm;
+  width: 91mm;
+  top: 4.5mm;
+  left:3mm !important;
+}
+
+/* The 2 statements below curve the top left corner of the image. */
+
+
+:not(.bloom-interactive-page).Device16x9Portrait.numberedPage.side-left .marginBox .bloom-imageContainer {
+
+  border-radius: 15px 15px 0px 0px;
+}
+
+
+
+:not(.bloom-interactive-page).Device16x9Portrait.numberedPage.side-right .marginBox .bloom-imageContainer {
+  
+  border-radius: 15px 15px 0px 0px;
+}
+
+/* The statement on background color, sets the background color of numbered pages to an almost black.  */
+:not(.bloom-interactive-page).numberedPage.Device16x9Portrait {
+ background-color: #2E2E2E;
+}
+  
+/* The following two statements control the horizontal position of the page numbers   */ 
+.Device16x9Portrait.numberedPage.side-left::after {
+  left: calc(100% / 2 + 38mm);
+}
+
+.Device16x9Portrait.numberedPage.side-right::after {
+  left: calc(100% / 2 + 38mm);
+}
+
+/* The section below controls the pagenumber and the white circle around it.  */ 
+.Device16x9Portrait.numberedPage::after {
+  bottom: 164.4mm !important;
+  font-size: 10pt;
+  z-index: 1000;
+  display: inline-block;
+  color: black;
+  border-radius: 50% !important;
+  background: #ffffff;
+  width: 33px;
+  line-height: 33px;
+  text-align: center !important;
+  
+  }
+/* End of statements controlling layout of 'Device16x9Portrait'.

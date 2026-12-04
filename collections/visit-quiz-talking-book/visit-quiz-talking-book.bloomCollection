@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Collection version="0.2">
+  <Language1Name>ny</Language1Name>
+  <Language1IsCustomName>false</Language1IsCustomName>
+  <Language1Iso639Code>ny</Language1Iso639Code>
+  <DefaultLanguage1FontName>Andika</DefaultLanguage1FontName>
+  <Language2Name>ny</Language2Name>
+  <Language2IsCustomName>false</Language2IsCustomName>
+  <Language2Iso639Code>ny</Language2Iso639Code>
+  <DefaultLanguage2FontName>Andika</DefaultLanguage2FontName>
+  <Language3Name></Language3Name>
+  <Language3IsCustomName>false</Language3IsCustomName>
+  <Language3Iso639Code></Language3Iso639Code>
+  <DefaultLanguage3FontName>Andika</DefaultLanguage3FontName>
+  <XMatterPack>Traditional</XMatterPack>
+  <BrandingProjectName>Default</BrandingProjectName>
+  <AllowNewBooks>True</AllowNewBooks>
+  <PageNumberStyle>Decimal</PageNumberStyle>
+</Collection>

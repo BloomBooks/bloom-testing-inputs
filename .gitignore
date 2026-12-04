@@ -28,6 +28,12 @@ collections/**/license.png
 collections/**/made-with-bloom-badge*.svg
 collections/**/lang-qr-code.png
 collections/**/history.db
+# Thumbnails Bloom makes as it saves, the backups it keeps of a book's files, the
+# viewer's own preferences, and the order files an old upload left behind.
+collections/**/thumbnail-*.png
+collections/**/*.bak
+collections/**/book.userPrefs
+collections/**/*.BloomBookOrder
 # Branding xmatter stylesheets and logos copied in for whichever branding is active.
 collections/**/*-XMatter.css
 collections/**/USAID_*
