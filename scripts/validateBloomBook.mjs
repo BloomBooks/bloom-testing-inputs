@@ -441,15 +441,11 @@ const validateCanvasAndImages = (document, errors) => {
         const directImageContainers = directElementChildren(
             canvasElement,
         ).filter((child) => hasClass(child, "bloom-imageContainer"));
-        const hasText = !!canvasElement.querySelector(
-            ":scope > .bloom-translationGroup, :scope > .bloom-editable",
-        );
-        const hasVideo = !!canvasElement.querySelector(
-            ":scope > .bloom-videoContainer",
-        );
-        // A rectangle element (a game's coloured box, say) is a shape with no content of its own.
-        const hasShape = !!canvasElement.querySelector(
-            ":scope > .bloom-rectangle",
+        // Text, a video, or a shape (a rectangle, such as a game's coloured box, has no content of
+        // its own).
+        const hasOtherContent = !!canvasElement.querySelector(
+            ":scope > .bloom-translationGroup, :scope > .bloom-editable, " +
+                ":scope > .bloom-videoContainer, :scope > .bloom-rectangle",
         );
         // The data div keeps a custom cover's elements in a stored form, with inactive text boxes
         // (tg-inactive) and cover fields, which Bloom turns back into page content. Such an element
@@ -459,9 +455,7 @@ const validateCanvasAndImages = (document, errors) => {
             directElementChildren(canvasElement).length > 0;
         if (
             directImageContainers.length === 0 &&
-            !hasText &&
-            !hasVideo &&
-            !hasShape &&
+            !hasOtherContent &&
             !isStoredCoverElement
         ) {
             errors.push(
