@@ -43,6 +43,18 @@ collections/**/BloomLocal.svg
 collections/**/BloomWithTaglineAgainstLight.svg
 collections/**/Bloom Against Light HD.png
 
+# 3. Reference books (collections/visit-*) are the exception: BloomDesktop's visit test shows each
+#    one as it is stored, before Bloom brings it up to date, so every file that the book's pages
+#    load is committed, including the stylesheets and pictures that Bloom copies in or makes.
+#    Without them the stored book shows broken pictures and today's stylesheets, not its own.
+#    The run artifacts above stay ignored.
+!collections/visit-*/**/basePage.css
+!collections/visit-*/**/previewMode.css
+!collections/visit-*/**/*-XMatter.css
+!collections/visit-*/**/license.png
+!collections/visit-*/**/made-with-bloom-badge*.svg
+!collections/visit-*/**/lang-qr-code.png
+
 node_modules
 *.log
 .DS_Store
