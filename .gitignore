@@ -15,13 +15,13 @@
 #    and they affect rendering: they are byte copies of stylesheets versioned in the
 #    BloomDesktop repo, so their forensic record already exists there, tied to this
 #    repo through build/testing-inputs.pin. Committing them here would only churn on
-#    every Bloom version.
+#    every Bloom version. (Except in the reference books; see 3.)
 collections/**/basePage.css
 collections/**/previewMode.css
 #
 # 2. Run artifacts stay ignored: the suite switches brandings mid-run, so these hold
 #    whichever branding ran last, and history.db is a binary that changes on every
-#    open. Their diffs carry noise, not evidence.
+#    open. Their diffs carry noise, not evidence. (The reference books keep some; see 3.)
 collections/**/thumbnail.png
 collections/**/coverImage*.jpg
 collections/**/license.png
@@ -44,10 +44,12 @@ collections/**/BloomWithTaglineAgainstLight.svg
 collections/**/Bloom Against Light HD.png
 
 # 3. Reference books (collections/visit-*) are the exception: BloomDesktop's visit test shows each
-#    one as it is stored, before Bloom brings it up to date, so every file that the book's pages
-#    load is committed, including the stylesheets and pictures that Bloom copies in or makes.
-#    Without them the stored book shows broken pictures and today's stylesheets, not its own.
-#    The run artifacts above stay ignored.
+#    one as it is stored, before Bloom brings it up to date, so the stylesheets and pictures that
+#    Bloom copies into the book folder or makes there are committed with it. Without them the
+#    stored book shows broken pictures and today's stylesheets, not its own. Because the books
+#    carry their own basePage.css and previewMode.css, a change to those stylesheets in
+#    BloomDesktop fails the visit test until someone looks and refreshes the books, which is
+#    intended. Thumbnails, coverImage, history.db, backups and preferences stay ignored here too.
 !collections/visit-*/**/basePage.css
 !collections/visit-*/**/previewMode.css
 !collections/visit-*/**/*-XMatter.css
