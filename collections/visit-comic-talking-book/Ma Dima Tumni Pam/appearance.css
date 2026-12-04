@@ -1,0 +1,18 @@
+/* The following rules are from the current appearance theme, 'legacy-5-6' */
+/* (The legacy theme does not use any appearance rules.) */
+
+/* From this book's appearance settings */
+.bloom-page {
+	--pageNumber-show-multiplicand: 1;
+	--cover-creditsRow-show: doShow-css-will-ignore-this-and-use-default;
+	--cover-title-L1-show: doShow-css-will-ignore-this-and-use-default;
+	--cover-title-L2-show: doShow-css-will-ignore-this-and-use-default;
+	--cover-title-L3-show: none;
+	--cover-topic-show: doShow-css-will-ignore-this-and-use-default;
+	--cover-languageName-show: doShow-css-will-ignore-this-and-use-default;
+	--pageNumber-show: doShow-css-will-ignore-this-and-use-default;
+	--pageNumber-left-margin-override: unset;
+	--pageNumber-right-margin-override: unset;
+	--cover-background-color: #FEF200;
+}
+

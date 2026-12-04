@@ -15,19 +15,25 @@
 #    and they affect rendering: they are byte copies of stylesheets versioned in the
 #    BloomDesktop repo, so their forensic record already exists there, tied to this
 #    repo through build/testing-inputs.pin. Committing them here would only churn on
-#    every Bloom version.
+#    every Bloom version. (Except in the reference books; see 3.)
 collections/**/basePage.css
 collections/**/previewMode.css
 #
 # 2. Run artifacts stay ignored: the suite switches brandings mid-run, so these hold
 #    whichever branding ran last, and history.db is a binary that changes on every
-#    open. Their diffs carry noise, not evidence.
+#    open. Their diffs carry noise, not evidence. (The reference books keep some; see 3.)
 collections/**/thumbnail.png
 collections/**/coverImage*.jpg
 collections/**/license.png
 collections/**/made-with-bloom-badge*.svg
 collections/**/lang-qr-code.png
 collections/**/history.db
+# Thumbnails Bloom makes as it saves, the backups it keeps of a book's files, the
+# viewer's own preferences, and the order files an old upload left behind.
+collections/**/thumbnail-*.png
+collections/**/*.bak
+collections/**/book.userPrefs
+collections/**/*.BloomBookOrder
 # Branding xmatter stylesheets and logos copied in for whichever branding is active.
 collections/**/*-XMatter.css
 collections/**/USAID_*
@@ -36,6 +42,20 @@ collections/**/UEEP\[*\]*.svg
 collections/**/BloomLocal.svg
 collections/**/BloomWithTaglineAgainstLight.svg
 collections/**/Bloom Against Light HD.png
+
+# 3. Reference books (collections/visit-*) are the exception: BloomDesktop's visit test shows each
+#    one as it is stored, before Bloom brings it up to date, so the stylesheets and pictures that
+#    Bloom copies into the book folder or makes there are committed with it. Without them the
+#    stored book shows broken pictures and today's stylesheets, not its own. Because the books
+#    carry their own basePage.css and previewMode.css, a change to those stylesheets in
+#    BloomDesktop fails the visit test until someone looks and refreshes the books, which is
+#    intended. Thumbnails, coverImage, history.db, backups and preferences stay ignored here too.
+!collections/visit-*/**/basePage.css
+!collections/visit-*/**/previewMode.css
+!collections/visit-*/**/*-XMatter.css
+!collections/visit-*/**/license.png
+!collections/visit-*/**/made-with-bloom-badge*.svg
+!collections/visit-*/**/lang-qr-code.png
 
 node_modules
 *.log
