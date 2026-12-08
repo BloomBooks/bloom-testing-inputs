@@ -91,6 +91,13 @@
                 "BloomDesktop src/BloomE2E tests/reference-books-survive-a-visit.spec.ts"
             ],
             "automation": "automated"
+        },
+        "visit-comic": {
+            "purpose": "Reference book for the visit test: \"Le poussin perdu (version Android)\", a comic with speech bubbles over pictures, made in Bloom 6.0. From https://bloomlibrary.org/book/V2dKHGONyN; license cc-by-nc-sa, Copyright © 2021, SIL Tchad.",
+            "usedBy": [
+                "BloomDesktop src/BloomE2E tests/reference-books-survive-a-visit.spec.ts"
+            ],
+            "automation": "automated"
         }
     },
     "fonts": {
