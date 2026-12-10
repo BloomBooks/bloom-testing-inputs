@@ -212,6 +212,13 @@
     --pageNumber-extra-height: 8mm !important;
 }
 
+.numberedPage.Cm13Landscape {
+    /* The number sits --pageNumber-bottom (15px, about 4mm) above the edge and its 11pt text is
+     * about 6mm tall, so its top is about 10mm up, past this size's 5mm margin. 6mm more keeps
+     * it below the text. Keep this above the .no-margin-page rule, which must win over it. */
+    --pageNumber-extra-height: 6mm !important;
+}
+
 /* We need a small margin (above) for xmatter pages (e.g., Robots Mali credits page,
  * especially in landscape, comment in BL-13002).
  * But we need more on numbered pages, so we can fit the page number.
@@ -329,6 +336,11 @@ Page-number visibility comes from appearance.json, not from this theme file. */
     --pageNumber-background-color: transparent;
     --pageNumber-outline-color: white;
     --pageNumber-extra-height: 0mm !important; /* we put the page number on top of the image so we don't need a margin boost */
+}
+.Cm13Landscape.numberedPage {
+    /* As for the Ebook and Device sizes above: the number goes over the content, so this takes
+       back the extra height that the default theme gives this size. */
+    --pageNumber-extra-height: 0mm !important;
 }
 .Ebook2x3Portrait.numberedPage,
 .Device16x9Portrait.numberedPage {
