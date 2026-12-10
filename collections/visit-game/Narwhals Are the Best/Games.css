@@ -432,12 +432,6 @@
 #promptInput #formatButton {
   display: none;
 }
-#promptButton {
-  visibility: hidden;
-}
-.drag-activity-start #promptButton {
-  visibility: unset;
-}
 .bloom-canvas-element.bloom-passive-element:has(.GameHeader-style) {
   top: 0 !important;
   left: 0 !important;
