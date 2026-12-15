@@ -98,6 +98,13 @@
                 "BloomDesktop src/BloomE2E tests/reference-books-survive-a-visit.spec.ts"
             ],
             "automation": "automated"
+        },
+        "visit-gradient-bubbles": {
+            "purpose": "Reference book for the visit test: \"Iwukpe ọỌ̀hẹrẹ\", a motion comic whose speech bubbles have gradient fills. From https://bloomlibrary.org/book/w80qedFNS8; license cc-by, Copyright © 2022, Little Zebra Books.",
+            "usedBy": [
+                "BloomDesktop src/BloomE2E tests/reference-books-survive-a-visit.spec.ts"
+            ],
+            "automation": "automated"
         }
     },
     "fonts": {
