@@ -1,0 +1,45 @@
+
+ 
+ .Device16x9Landscape .marginBox img {
+  max-width: 177.777778mm;
+  /* was 172.48611111*/
+}
+:not(.bloom-interactive-page).numberedPage.Device16x9Landscape .marginBox {
+  height: 100mm;
+  width: 177.777778mm;
+  top: 0mm;
+  left:0mm !important;
+}
+ .Device16x9Landscape.frontCover .bloom-imageContainer {
+  order: 1;
+  flex: 1 1 auto;
+  margin-top: 1px;
+  margin-bottom: 1px;
+}
+.Device16x9Landscape.numberedPage.side-left::after {
+  left: calc(100% / 2 +  306px);
+}
+
+.Device16x9Landscape.numberedPage.side-right::after {
+  left: calc(100% / 2 +  306px);
+}
+
+.Device16x9Landscape.numberedPage::after {
+  bottom: 9px !important;
+  font-size: 9pt;
+  z-index: 1000;
+  color: black;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 2px;
+  width: 17px;
+  text-align: center !important;
+  margin: auto;
+}
+
+.Device16x9Landscape.numberedPage::after {
+
+ font-family: 'ABeeZee';
+ direction: ltr;
+  z-index: 1000;
+}
