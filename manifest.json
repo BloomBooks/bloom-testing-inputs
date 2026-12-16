@@ -2,7 +2,7 @@
     "description": "Per-collection metadata. Every folder under collections/ must have an entry here; CI enforces this.",
     "collections": {
         "basic": {
-            "purpose": "Two minimal books (A5 Portrait, 16x9 Landscape) with reference screenshots, used for visual regression across brandings and themes.",
+            "purpose": "Two minimal books (A5 Portrait, 16x9 Landscape) with reference screenshots, used for visual regression across brandings, themes and page sizes.",
             "usedBy": [
                 "BloomDesktop src/BloomVisualRegressionTests"
             ],
