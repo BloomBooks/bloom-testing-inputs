@@ -1,7 +1,7 @@
 # fonts/
 
-Fonts that a test installs on the machine before it runs, because the test is about how Bloom
-treats a font of that kind and a clean Windows runner has none.
+Fonts that a test installs on the machine before it runs, because the test needs a font of that
+kind and a clean Windows runner has none.
 
 Bloom reads each installed font's internal metadata (the name table's copyright, license and
 license URL, and the OS/2 `fsType`) and sorts it into one of four verdicts, shown in the font
@@ -15,8 +15,8 @@ chooser as a mark beside the font (`src/BloomExe/FontProcessing/FontMetadata.cs`
 | `invalid`    | exclamation mark | a file format Bloom cannot embed                                   |
 
 A GitHub Actions `windows-latest` runner has only Microsoft fonts and a few Bloom ships, so it
-has no `unsuitable` font that is not Microsoft's, and no `unknown` font at all. The two fonts
-here fill those gaps. Both are genuinely free to redistribute; they land in those verdicts
+has no `unsuitable` font that is not Microsoft's, and no `unknown` font at all. Alef and Luciole
+fill those gaps. Both are genuinely free to redistribute; they land in those verdicts
 only because their internal metadata does not say so in a form Bloom's heuristics recognise.
 
 ## The fonts
@@ -45,10 +45,23 @@ only because their internal metadata does not say so in a form Bloom's heuristic
   look for "Creative Commons" only in the copyright string, so nothing matches and it gives up
   with "no reliable information".
 
+### Scheherazade New (verdict: `ok`)
+
+- Files: `ScheherazadeNew/ScheherazadeNew-Regular.ttf`, version 4.500.
+- License: SIL Open Font License 1.1 (`ScheherazadeNew/OFL.txt`), copyright SIL Global.
+- Source: Google Fonts, https://github.com/google/fonts/tree/main/ofl/scheherazadenew (the file
+  is byte-for-byte that repository's, fetched 2026-12-17).
+- Why it gets this verdict: its license field says that it is licensed under the SIL Open Font
+  License, and its OS/2 `fsType` is 0, so Bloom's open-font-license rule fires.
+- Why it is here: Bloom Library's harvester has this font, so a book in it is harvested with the
+  font embedded, and a test needs a font of that kind to choose in Bloom.
+
 ## Who uses them
 
 `src/BloomE2E/tests/font-chooser.spec.ts` in BloomDesktop (Notion test case 358), which needs
-one installed font of each verdict. The nightly workflow installs everything under this folder
+one installed font of each verdict, uses Alef and Luciole.
+`src/BloomE2E/tests/upload-harvester-font-embeds.spec.ts` (Notion test case 139) uses Scheherazade
+New, and skips without it. The nightly workflow installs everything under this folder
 per user before the e2e suite (`src/BloomE2E/scripts/install-test-fonts.ps1`); a developer whose
 machine lacks a font of some kind can run the same script.
 

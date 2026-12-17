@@ -126,6 +126,15 @@
             "usedBy": [
                 "BloomDesktop src/BloomE2E tests/font-chooser.spec.ts"
             ]
+        },
+        "ScheherazadeNew": {
+            "purpose": "A free (OFL) font that Bloom Library's harvester has, so a book in it is harvested with the font embedded: the font that the harvester font-embedding test chooses.",
+            "license": "SIL Open Font License 1.1 (fonts/ScheherazadeNew/OFL.txt)",
+            "source": "https://github.com/google/fonts/tree/main/ofl/scheherazadenew",
+            "bloomVerdict": "ok",
+            "usedBy": [
+                "BloomDesktop src/BloomE2E tests/upload-harvester-font-embeds.spec.ts"
+            ]
         }
     }
 }
