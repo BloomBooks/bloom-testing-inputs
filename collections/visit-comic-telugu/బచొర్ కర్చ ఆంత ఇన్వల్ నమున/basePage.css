@@ -999,13 +999,6 @@ body.publishingWithoutFullBleed.bloom-fullBleed .bloom-page {
 .bloom-page {
   --pageNumber-extra-height: 0mm;
 }
-.numberedPage {
-  /* if pageNumber-always-left-margin and --pageNumber-right-margin are both set to zero,
-     * as we usually do for device page sizes, we get centering of the page number.
-     * To defeat that, either right: or left: must not be set, which I've only managed
-     * to achieve (since the default theme sets them both) by setting to something
-     * deliberately invalid. */
-}
 .numberedPage:after {
   content: attr(data-page-number);
   display: var(--pageNumber-show);
@@ -1025,6 +1018,7 @@ body.publishingWithoutFullBleed.bloom-fullBleed .bloom-page {
   text-align: center;
   left: var(--pageNumber-left-margin-override);
   right: var(--pageNumber-right-margin-override);
+  margin: 0 auto;
 }
 .numberedPage[class*="Ebook"]:after,
 .numberedPage[class*="Device"]:after,
@@ -1039,12 +1033,7 @@ body.publishingWithoutFullBleed.bloom-fullBleed .bloom-page {
 .numberedPage[class*="Device"]:after,
 .bloomPlayer-page .numberedPage:after {
   left: var(--pageNumber-left-margin-override, calc(var(--pageNumber-full-bleed-extra-margin, 0mm) + var(--pageNumber-always-left-margin)));
-}
-.numberedPage[class*="Ebook"]:after,
-.numberedPage[class*="Device"]:after,
-.bloomPlayer-page .numberedPage:after {
   right: var(--pageNumber-right-margin-override, var(--pageNumber-right-margin));
-  margin: 0 auto;
 }
 /*+init {*/
 * {
@@ -1286,16 +1275,20 @@ books may contain divs with box-header-off, so we need a rule to hide them.*/
 .bloom-customLayout .split-pane-component {
   min-height: 1.5em;
 }
-.bloom-vertical-align-center:not(:has(.overflow)) {
+.bloom-vertical-align-center:not(:has(.overflow)),
+.bloom-cell[data-valign="center"] > .bloom-translationGroup:not(:has(.overflow)) {
   justify-content: center;
 }
-.bloom-vertical-align-center:not(:has(.overflow)):not(.bloom-bilingual):not(.bloom-trilingual) .bloom-editable {
+.bloom-vertical-align-center:not(:has(.overflow)):not(.bloom-bilingual):not(.bloom-trilingual) .bloom-editable,
+.bloom-cell[data-valign="center"] > .bloom-translationGroup:not(:has(.overflow)):not(.bloom-bilingual):not(.bloom-trilingual) .bloom-editable {
   justify-content: center;
 }
-.bloom-vertical-align-bottom:not(:has(.overflow)) {
+.bloom-vertical-align-bottom:not(:has(.overflow)),
+.bloom-cell[data-valign="bottom"] > .bloom-translationGroup:not(:has(.overflow)) {
   justify-content: flex-end;
 }
-.bloom-vertical-align-bottom:not(:has(.overflow)):not(.bloom-bilingual):not(.bloom-trilingual) .bloom-editable {
+.bloom-vertical-align-bottom:not(:has(.overflow)):not(.bloom-bilingual):not(.bloom-trilingual) .bloom-editable,
+.bloom-cell[data-valign="bottom"] > .bloom-translationGroup:not(:has(.overflow)):not(.bloom-bilingual):not(.bloom-trilingual) .bloom-editable {
   justify-content: flex-end;
 }
 /* ------------------------------------------------------
@@ -1511,11 +1504,15 @@ body[data-bfnomargin*="video"][data-media*="video"][data-bfnomargin*="portrait"]
   display: block;
 }
 .bloom-vertical-align-center .bloom-editable.bloom-visibility-code-on,
-.bloom-vertical-align-bottom .bloom-editable.bloom-visibility-code-on {
+.bloom-vertical-align-bottom .bloom-editable.bloom-visibility-code-on,
+:where(.bloom-cell[data-valign="center"]) > .bloom-translationGroup .bloom-editable.bloom-visibility-code-on,
+:where(.bloom-cell[data-valign="bottom"]) > .bloom-translationGroup .bloom-editable.bloom-visibility-code-on {
   display: flex;
 }
 .bloom-vertical-align-center .bloom-editable.bloom-visibility-code-on p,
-.bloom-vertical-align-bottom .bloom-editable.bloom-visibility-code-on p {
+.bloom-vertical-align-bottom .bloom-editable.bloom-visibility-code-on p,
+:where(.bloom-cell[data-valign="center"]) > .bloom-translationGroup .bloom-editable.bloom-visibility-code-on p,
+:where(.bloom-cell[data-valign="bottom"]) > .bloom-translationGroup .bloom-editable.bloom-visibility-code-on p {
   flex-shrink: 0;
 }
 .bloom-page:not(.bloom-customLayout) .coverBottomBookTopic {
@@ -1663,6 +1660,7 @@ The buffer would be absent if the marginBox had a border or the page has a backg
 }
 .mixinApplyTgInsetFrame {
   margin-left: var(--tgOuterInset-left);
+  margin-right: var(--tgOuterInset-right);
   margin-top: var(--tgOuterInset-top);
   box-sizing: border-box;
   width: calc(100% - var(--tgOuterInset-left) - var(--tgOuterInset-right));
@@ -1692,6 +1690,7 @@ The buffer would be absent if the marginBox had a border or the page has a backg
   --tgOuterInset-top: var(--fullBleed-textBoxInset-top);
   --tgOuterInset-bottom: var(--fullBleed-textBoxInset-bottom);
   margin-left: var(--tgOuterInset-left);
+  margin-right: var(--tgOuterInset-right);
   margin-top: var(--tgOuterInset-top);
   box-sizing: border-box;
   width: calc(100% - var(--tgOuterInset-left) - var(--tgOuterInset-right));
@@ -1703,6 +1702,41 @@ The buffer would be absent if the marginBox had a border or the page has a backg
   padding-bottom: var(--topLevel-text-padding-bottom);
   padding-right: var(--topLevel-text-padding-right);
   padding-left: var(--topLevel-text-padding-left);
+}
+.marginBox > .split-pane-component-inner > .bloom-table,
+.marginBox > .split-pane > .split-pane-component > .split-pane-component-inner > .bloom-table {
+  --table-textPadding-left: calc(var(--topLevel-text-padding-left) - (var(--page-margin-left) * var(--page-and-marginBox-are-same-color-multiplicand)));
+  --table-textPadding-right: calc(var(--topLevel-text-padding-right) - (var(--page-margin-right) * var(--page-and-marginBox-are-same-color-multiplicand)));
+  --tgOuterInset-left: calc(var(--fullBleed-textBoxInset-left) + max(0px, var(--table-textPadding-left)));
+  --tgOuterInset-right: calc(var(--fullBleed-textBoxInset-right) + max(0px, var(--table-textPadding-right)));
+  --tgOuterInset-top: var(--fullBleed-textBoxInset-top);
+  --tgOuterInset-bottom: var(--fullBleed-textBoxInset-bottom);
+  margin-left: var(--tgOuterInset-left);
+  margin-right: var(--tgOuterInset-right);
+  margin-top: var(--tgOuterInset-top);
+  box-sizing: border-box;
+  width: calc(100% - var(--tgOuterInset-left) - var(--tgOuterInset-right));
+  height: calc(100% - var(--tgOuterInset-top) - var(--tgOuterInset-bottom));
+}
+.marginBox > .split-pane:has(
+            > .split-pane-component
+                > .split-pane-component-inner
+                > .bloom-translationGroup.bloom-background-gray
+        ) > .split-pane-component > .split-pane-component-inner > .bloom-table {
+  --table-textPadding-left: var(--topLevel-text-padding-left);
+  --table-textPadding-right: var(--topLevel-text-padding-right);
+}
+.marginBox > .split-pane.vertical-percent > .split-pane-component.position-left > .split-pane-component-inner > .bloom-table {
+  --tgOuterInset-right: 0mm;
+}
+.marginBox > .split-pane.vertical-percent > .split-pane-component.position-right > .split-pane-component-inner > .bloom-table {
+  --tgOuterInset-left: 0mm;
+}
+.marginBox > .split-pane.horizontal-percent > .split-pane-component.position-top > .split-pane-component-inner > .bloom-table {
+  --tgOuterInset-bottom: 0mm;
+}
+.marginBox > .split-pane.horizontal-percent > .split-pane-component.position-bottom > .split-pane-component-inner > .bloom-table {
+  --tgOuterInset-top: 0mm;
 }
 .marginBox > .split-pane.horizontal-percent > .split-pane-component.position-bottom > .split-pane-component-inner > .bloom-translationGroup {
   padding-top: var(--topLevel-text-padding-top);
@@ -1737,6 +1771,7 @@ The buffer would be absent if the marginBox had a border or the page has a backg
   --tgOuterInset-right: var(--fullBleed-textBoxInset-right);
   --tgOuterInset-bottom: var(--fullBleed-textBoxInset-bottom);
   margin-left: var(--tgOuterInset-left);
+  margin-right: var(--tgOuterInset-right);
   margin-top: var(--tgOuterInset-top);
   box-sizing: border-box;
   width: calc(100% - var(--tgOuterInset-left) - var(--tgOuterInset-right));
@@ -1755,6 +1790,7 @@ The buffer would be absent if the marginBox had a border or the page has a backg
   --tgOuterInset-left: var(--fullBleed-textBoxInset-left);
   --tgOuterInset-right: var(--fullBleed-textBoxInset-right);
   margin-left: var(--tgOuterInset-left);
+  margin-right: var(--tgOuterInset-right);
   margin-top: var(--tgOuterInset-top);
   box-sizing: border-box;
   width: calc(100% - var(--tgOuterInset-left) - var(--tgOuterInset-right));
@@ -1775,6 +1811,7 @@ The buffer would be absent if the marginBox had a border or the page has a backg
   --tgOuterInset-left: var(--fullBleed-textBoxInset-left);
   --tgOuterInset-bottom: var(--fullBleed-textBoxInset-bottom);
   margin-left: var(--tgOuterInset-left);
+  margin-right: var(--tgOuterInset-right);
   margin-top: var(--tgOuterInset-top);
   box-sizing: border-box;
   width: calc(100% - var(--tgOuterInset-left) - var(--tgOuterInset-right));
@@ -1795,6 +1832,7 @@ The buffer would be absent if the marginBox had a border or the page has a backg
   --tgOuterInset-right: var(--fullBleed-textBoxInset-right);
   --tgOuterInset-bottom: var(--fullBleed-textBoxInset-bottom);
   margin-left: var(--tgOuterInset-left);
+  margin-right: var(--tgOuterInset-right);
   margin-top: var(--tgOuterInset-top);
   box-sizing: border-box;
   width: calc(100% - var(--tgOuterInset-left) - var(--tgOuterInset-right));
@@ -1812,6 +1850,7 @@ The buffer would be absent if the marginBox had a border or the page has a backg
   --tgOuterInset-right: var(--fullBleed-textBoxInset-right);
   --tgOuterInset-top: var(--fullBleed-textBoxInset-top);
   margin-left: var(--tgOuterInset-left);
+  margin-right: var(--tgOuterInset-right);
   margin-top: var(--tgOuterInset-top);
   box-sizing: border-box;
   width: calc(100% - var(--tgOuterInset-left) - var(--tgOuterInset-right));
@@ -1878,6 +1917,31 @@ The buffer would be absent if the marginBox had a border or the page has a backg
   align-items: center;
 }
 
+/* A table with data-shrink-limit caps its Shrink columns with fit-content(),
+   whose minimum is the cells' own minimum: for text, the longest word, so one
+   URL would push the grid past the table. Every other track the renderer writes
+   names its own minimum, so this reaches only those columns (see cappedHugRule
+   in table-renderer.ts). */
+.bloom-table[data-shrink-limit] > .bloom-cell {
+  min-width: 0;
+}
+
+/* Bloom sets overflow-wrap: anywhere on its text boxes, which makes min-content
+   (the longest-word limit's column width) about one letter wide. break-word still
+   breaks a word wider than the column, but does not count those breaks in
+   min-content. It is !important because the host's rule may be more specific. */
+.bloom-table[data-shrink-limit="longest-word"] > .bloom-cell * {
+  overflow-wrap: break-word !important;
+}
+
+/* A text box is a flex item, whose automatic minimum width is its longest word
+   under break-word, so a word wider than the column would stick out of the cell
+   instead of breaking. :where() keeps this weaker than the minimum width that
+   bloom-table-edit.css gives an editable text box. */
+:where(.bloom-table[data-shrink-limit="longest-word"] > .bloom-cell) > * {
+  min-width: 0;
+}
+
 /* A skipped cell is one that is logically "covered" by
    a previous cell's row or column span. We hide it
    completely so the CSS grid layout ignores it. */
@@ -1929,6 +1993,16 @@ The buffer would be absent if the marginBox had a border or the page has a backg
 .bloom-cell:has(> .bloom-translationGroup) {
   overflow: clip;
   overflow-clip-margin: content-box;
+}
+.bloom-cell[data-valign="center"] > .bloom-translationGroup:has(
+            > .bloom-editable.bloom-visibility-code-on
+                ~ .bloom-editable.bloom-visibility-code-on
+        ) > .bloom-editable,
+.bloom-cell[data-valign="bottom"] > .bloom-translationGroup:has(
+            > .bloom-editable.bloom-visibility-code-on
+                ~ .bloom-editable.bloom-visibility-code-on
+        ) > .bloom-editable {
+  flex-grow: 0;
 }
 /*# sourceMappingURL=basePage.css.map */
 /*# sourceMappingURL=basePage.css.map */
